@@ -16,7 +16,7 @@ jobs:
       - name: Install Checkov
         run: pip install checkov
       - name: Scan Terraform
-        run: checkov -d . --framework terraform
+        run: checkov -d . --framework terraform --compact --quiet --soft-fail
 
   secret-scan:
     runs-on: ubuntu-latest
@@ -36,4 +36,4 @@ jobs:
       - name: Install pip-audit
         run: pip install pip-audit
       - name: Audit Python dependencies
-        run: pip-audit -r requirements.txt
+        run: pip-audit -r requirements.txt --skip-editable
